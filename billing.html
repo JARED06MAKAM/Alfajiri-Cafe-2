@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Billing | Alfajiri Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="options-toggle" onclick="window.toggleNavigationMenu()">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="overlay-bg" id="menuOverlay" onclick="window.closeAllPanels()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html"> Home Hub</a>
+        <a href="menu.html"> Dynamic Menu</a>
+        <a href="reserve.html"> Space Booking</a>
+        <a href="billing.html" style="color: var(--accent-gold);"> Checkout Portal</a>
+        <a href="contact.html"> Support & Maps</a>
+    </div>
+
+    <div class="content-wrapper">
+        <h2 style="text-align: left; margin-bottom: 40px;">Secure Settlement System</h2>
+        
+        <div class="billing-layout">
+            <div class="form-card">
+                <h3 style="margin-bottom: 10px; color: #4ade80; display: flex; align-items: center; gap: 10px;">
+                    <span>Lipa na M-PESA STK Push</span>
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px;">
+                    Enter your Safaricom telephone route. An automated prompt requesting your PIN transaction signature will appear on your device.
+                </p>
+
+                <form id="checkoutForm" onsubmit="window.triggerMpesaGateway(event)">
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <label style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Safaricom Mobile Number</label>
+                        <div class="mpesa-input-wrapper">
+                            <span class="mpesa-prefix">+254</span>
+                            <input type="tel" class="mpesa-field" id="mpesaPhone" placeholder="712345678" pattern="[0-9]{9}" required>
+                        </div>
+                    </div>
+
+                    <div class="loading-spinner" id="processingStatusBox">
+                        Sending STK Push initialization sequence to handset... Please look at your screen.
+                    </div>
+
+                    <button type="submit" id="submitPayBtn" class="btn-primary" style="width: 100%; text-align: center; margin-top: 25px; background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); color: #0b0f17;">
+                        EXECUTE SECURE TRANSACTION
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-card" style="background: rgba(255,255,255,0.02);">
+                <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Manifest Breakdown</h3>
+                <div id="invoiceItemsMount"></div>
+                
+                <div style="margin-top: 30px; display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700;">
+                    <span>Payable Net Total:</span>
+                    <span id="invoiceTotalField" style="color: var(--accent-gold);">0.00 Ksh</span>
+                </div>
+                
+                <div style="margin-top: 10px; padding: 12px; background: rgba(229,169,60,0.05); border: 1px solid rgba(229,169,60,0.1); border-radius: 8px; text-align: center; font-size: 0.85rem; color: var(--accent-gold);">
+                    This purchase adds <strong id="tokensEarnedField">0</strong> loyalty reward tokens directly to your profile stack!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Alfajiri Cafe Corporation. Secured encrypted network nodes.</p>
+    </footer>
+
+    <script src="menu.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const itemsContainer = document.getElementById('invoiceItemsMount');
+            const totalField = document.getElementById('invoiceTotalField');
+            const tokensField = document.getElementById('tokensEarnedField');
+            const operationalCart = JSON.parse(localStorage.getItem('alfajiriCartData')) || [];
+            
+            if(operationalCart.length === 0) {
+                itemsContainer.innerHTML = `<p style="color: var(--text-muted);">No active selection lines tracked.</p>`;
+                return;
+            }
+
+            let computedNetSum = 0;
+            itemsContainer.innerHTML = operationalCart.map(item => {
+                computedNetSum += (item.price * item.quantity);
+                return `
+                    <div class="receipt-row">
+                        <div>
+                            <strong>${item.title}</strong>
+                            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Qty: ${item.quantity}</div>
+                        </div>
+                        <span>${item.price * item.quantity}.00 Ksh</span>
+                    </div>
+                `;
+            }).join('');
+
+            totalField.innerText = computedNetSum + ".00 Ksh";
+            const earnedTokens = Math.floor(computedNetSum * 0.05);
+            tokensField.innerText = earnedTokens;
+            window.pendingTokensToBank = earnedTokens;
+        });
+
+        window.triggerMpesaGateway = function(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitPayBtn');
+            const spinner = document.getElementById('processingStatusBox');
+            
+            btn.style.display = 'none';
+            spinner.style.display = 'block';
+
+            setTimeout(() => {
+                spinner.innerText = "PIN authentication handshake tracked successfully! Finalizing order lines...";
+                setTimeout(() => {
+                    let profileTokens = parseInt(localStorage.getItem('alfajiriUserTokens') || '150');
+                    profileTokens += (window.pendingTokensToBank || 0);
+                    localStorage.setItem('alfajiriUserTokens', profileTokens.toString());
+                    localStorage.removeItem('alfajiriCartData');
+                    
+                    alert("Payment Verified! Transaction complete. Your meal is being prepared at Alfajiri Cafe.");
+                    window.location.href = "index.html";
+                }, 1500);
+            }, 2500);
+        };
+    </script>
+</body>
+</html>

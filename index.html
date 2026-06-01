@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfajiri Cafe | Kahawa West Urban Oasis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="options-toggle" onclick="window.toggleNavigationMenu()">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="overlay-bg" id="menuOverlay" onclick="window.closeAllPanels()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html" style="color: var(--accent-gold);"> Home Hub</a>
+        <a href="menu.html"> Dynamic Menu</a>
+        <a href="reserve.html"> Space Booking</a>
+        <a href="billing.html"> Checkout Portal</a>
+        <a href="contact.html"> Support & Maps</a>
+    </div>
+
+    <header style="background: linear-gradient(rgba(11, 15, 23, 0.88), rgba(11, 15, 23, 0.96)), url('images/hero-bg.jpg') no-repeat center center/cover;">
+        <div class="header-content">
+            <div style="margin-bottom: 15px;">
+                <div class="token-badge">⚡ ALFAJIRI LOYALTY CLUB: 1 TOKEN = 1 KSH REWARD</div>
+            </div>
+            <h1>Alfajiri Cafe</h1>
+            <p class="harmony">Every sunrise deserves perfect harmony — Now in Kahawa West</p>
+            <div class="story-box">
+                <p>Welcome to <strong>Alfajiri Cafe</strong>, Kahawa West's go-to spot for great food, premium coffee, and incredible vibes. 
+                    Conveniently located near the Kenyatta University Teaching, Referral and Research Hospital, our doors are open to everyone looking for a fantastic meal and a relaxing space.
+                    Explore our diverse menu of 90+ items, enjoy smooth RnB and soul music, and earn automated Alfajiri Loyalty Tokens with every order to spend just like real store currency. Come hungry, leave happy!</p>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="menu.html" class="btn-primary">CHECK OUT OUR MENU</a>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <h2>The Token Economy & Hub Operations</h2>
+        <div class="menu-grid">
+            <div class="form-card" style="text-align: center;">
+                <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); margin-bottom: 10px;">Earn 5% Back Instantly</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Every single transaction tracks automated rewards directly back into your workspace account profile. Spend your tokens directly like cash to claim free meals!</p>
+            </div>
+            <div class="form-card" style="text-align: center;">
+                <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); margin-bottom: 10px;">Kahawa West Base Hours</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Open Monday through Saturday from <strong>6:20 AM to 10:00 PM</strong>. Providing ultra high-speed fiber internet and power routing backup lines for developers.</p>
+            </div>
+            <div class="form-card" style="text-align: center;">
+                <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); margin-bottom: 10px;">Community Focused Sourcing</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">From our specialty Arabica single-origin beans to fresh vegetables sourced from local markets, we validate absolute quality step-by-step.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alfajiri Cafe Corporation. Proudly serving Kahawa West, Nairobi, Kenya.</p>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+</html>

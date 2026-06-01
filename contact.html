@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Maps | Alfajiri Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="options-toggle" onclick="window.toggleNavigationMenu()">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="overlay-bg" id="menuOverlay" onclick="window.closeAllPanels()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html"> Home Hub</a>
+        <a href="menu.html"> Dynamic Menu</a>
+        <a href="reserve.html"> Space Booking</a>
+        <a href="billing.html"> Checkout Portal</a>
+        <a href="contact.html" style="color: var(--accent-gold);"> Support & Maps</a>
+    </div>
+
+    <div class="content-wrapper">
+        <h2 style="margin-bottom: 40px;">Locate Our Command Center</h2>
+        
+        <div class="contact-layout">
+            <div class="form-card">
+                <h3 style="margin-bottom: 25px; color: var(--accent-gold);">Geospatial Parameters</h3>
+                
+                <div class="info-link-item">
+                    <div class="icon-sphere">📍</div>
+                    <div>
+                        <h4 style="margin:0; font-size:1rem;">Physical Address</h4>
+                        <p style="margin:3px 0 0 0; color:var(--text-muted); font-size:0.9rem;">
+                            Ambassador Towers, Mjini Avenue, Kahawa West, Nairobi, Kenya
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-link-item">
+                    <div class="icon-sphere">📞</div>
+                    <div>
+                        <h4 style="margin:0; font-size:1rem;">Hotline Communication Grid</h4>
+                        <p style="margin:3px 0 0 0; color:var(--text-muted); font-size:0.9rem;">+254 711 223 344</p>
+                    </div>
+                </div>
+
+                <div class="info-link-item">
+                    <div class="icon-sphere">✉️</div>
+                    <div>
+                        <h4 style="margin:0; font-size:1rem;">Digital Mailbox</h4>
+                        <p style="margin:3px 0 0 0; color:var(--text-muted); font-size:0.9rem;">alfajiricafe@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="info-link-item" style="margin-bottom: 0;">
+                    <div class="icon-sphere">⏰</div>
+                    <div>
+                        <h4 style="margin:0; font-size:1rem;">Operational Up-Time</h4>
+                        <p style="margin:3px 0 0 0; color:var(--text-muted); font-size:0.9rem;">Monday - Saturday : 6:20 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="margin-bottom: 10px;">Satellite Verification</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Click the route matrix display element below to launch the vector coordinates in an external navigation system.
+                    </p>
+                </div>
+
+                <div class="mock-map-canvas">
+                    <div style="z-index: 2;">
+                        <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🗺️</span>
+                        <strong style="color: var(--accent-gold); display: block; margin-bottom: 15px;">KAHAWA WEST HQ GRID MAPPED</strong>
+                        <a href="https://maps.google.com" target="_blank" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">LAUNCH RADAR MAP</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Alfajiri Cafe Corporation. Coordinates calibrated perfectly.</p>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+</html>

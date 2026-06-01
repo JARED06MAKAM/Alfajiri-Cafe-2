@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Booking | Alfajiri Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="options-toggle" onclick="window.toggleNavigationMenu()">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="overlay-bg" id="menuOverlay" onclick="window.closeAllPanels()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html"> Home Hub</a>
+        <a href="menu.html"> Dynamic Menu</a>
+        <a href="reserve.html" style="color: var(--accent-gold);"> Space Booking</a>
+        <a href="billing.html"> Checkout Portal</a>
+        <a href="contact.html"> Support & Maps</a>
+    </div>
+
+    <div class="content-wrapper" style="max-width: 700px;">
+        <h2 style="margin-bottom: 10px;">Reserve Your Workspace</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">
+            Secure high-speed fiber routing and uninterrupted power lines for your next production build sprint.
+        </p>
+
+        <div class="form-card">
+            <form id="bookingForm" onsubmit="window.handleReservation(event)">
+                <div class="form-group">
+                    <label>Select Space Architecture</label>
+                    <div class="space-grid">
+                        <label class="space-option selected" onclick="window.selectSpace(this)">
+                            <input type="radio" name="spaceType" value="lounge" checked>
+                            <strong>Standard Lounge</strong>
+                            <small style="display:block; color:var(--text-muted); margin-top:4px;">Casual Meetups</small>
+                        </label>
+                        <label class="space-option" onclick="window.selectSpace(this)">
+                            <input type="radio" name="spaceType" value="pod">
+                            <strong>Developer Pod</strong>
+                            <small style="display:block; color:var(--accent-gold); margin-top:4px;">Fiber + Backup Power</small>
+                        </label>
+                        <label class="space-option" onclick="window.selectSpace(this)">
+                            <input type="radio" name="spaceType" value="meeting">
+                            <strong>Conference Deck</strong>
+                            <small style="display:block; color:var(--text-muted); margin-top:4px;">Team Reviews</small>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="reserveDate">Target Date</label>
+                        <input type="date" id="reserveDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reserveTime">Check-In Time</label>
+                        <input type="time" id="reserveTime" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guestCount">Expected Operators / Guests</label>
+                    <select id="guestCount" class="form-control">
+                        <option value="1">1 Person (Solo Run)</option>
+                        <option value="2">2 People</option>
+                        <option value="4">4 People</option>
+                        <option value="6">6+ People (Team Sync)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label for="specialNotes">Special Production Hardware / Notes</label>
+                    <textarea id="specialNotes" class="form-control" rows="3" placeholder="Any specific seating preferences or accessibility needs..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; text-align: center;">CONFIRM SPACE ALLOCATION</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Alfajiri Cafe Corporation. Proudly serving Kahawa West.</p>
+    </footer>
+
+    <script src="menu.js"></script>
+    <script>
+        window.selectSpace = function(element) {
+            document.querySelectorAll('.space-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        };
+
+        window.handleReservation = function(event) {
+            event.preventDefault();
+            alert("Success! Your space layout has been locked into the system. See you in Kahawa West!");
+            document.getElementById('bookingForm').reset();
+        };
+    </script>
+</body>
+</html>

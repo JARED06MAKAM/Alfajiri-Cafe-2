@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Showroom | Alfajiri Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="options-toggle" onclick="window.toggleNavigationMenu()">
+        <span></span><span></span><span></span>
+    </button>
+    
+    <div class="overlay-bg" id="menuOverlay" onclick="window.closeAllPanels()"></div>
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a href="index.html"> Home Hub</a>
+        <a href="menu.html" style="color: var(--accent-gold);"> Dynamic Menu</a>
+        <a href="reserve.html"> Space Booking</a>
+        <a href="billing.html"> Checkout Portal</a>
+        <a href="contact.html"> Support & Maps</a>
+    </div>
+
+    <button class="cart-icon-btn" onclick="window.toggleCartDrawer()">🛒 ORDER CART (<span id="cartCount">0</span>)</button>
+
+    <div class="cart-panel" id="cartPanel">
+        <h3 style="font-family: 'Playfair Display', serif; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin: 0;">Your Order</h3>
+        
+        <div class="token-tracker-box" style="margin-top: 15px;">
+            <p style="margin:0 0 5px 0; font-size:0.8rem; color:var(--text-muted);">YOUR LOYALTY WALLET BALANCE</p>
+            <strong style="color:var(--accent-gold); font-size:1.2rem;" id="walletTokenBalance">0 Tokens</strong>
+            <small style="display:block; color:rgba(255,255,255,0.4); font-size:0.7rem; margin-top:3px;">Value: 1 Token = 1 Ksh</small>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer"></div>
+        
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600;">
+                <span>Subtotal:</span>
+                <span id="cartTotalSum">0.00 Ksh</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.8rem; color: var(--accent-gold);">
+                <span>Estimated Tokens To Earn:</span>
+                <span id="tokensToEarnField">+0 Tokens</span>
+            </div>
+            <button class="btn-primary" onclick="window.navigateToCheckout()" style="width: 100%; text-align: center;">PROCEED TO SECURE BILLING</button>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <h2>EXPLORE THE FULL MENU (90+ ITEMS)</h2>
+        
+        <div class="filter-container" id="filterBtnGroup">
+            <button class="filter-btn active" onclick="window.filterMenuCategory('all', this)">All Collections</button>
+            <button class="filter-btn" onclick="window.filterMenuCategory('kibanda', this)">Kibanda Classics</button>
+            <button class="filter-btn" onclick="window.filterMenuCategory('breakfast', this)">Estate Breakfast</button>
+            <button class="filter-btn" onclick="window.filterMenuCategory('grills', this)">Nairobi Grills</button>
+            <button class="filter-btn" onclick="window.filterMenuCategory('coastal', this)">Coastal Delights</button>
+            <button class="filter-btn" onclick="window.filterMenuCategory('beverages', this)">City Beverages</button>
+        </div>
+
+        <div class="menu-grid" id="menuGridShowcase"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Alfajiri Cafe Corporation. Proudly serving Kahawa West.</p>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+</html>
