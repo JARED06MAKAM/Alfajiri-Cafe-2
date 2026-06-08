@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Terminal | Alfajiri Café</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-wrapper { max-width: 1200px; margin: 40px auto; padding: 0 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .dashboard-split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 30px; margin-top: 30px; }
+        .control-card, .matrix-card { background: #14171c; border: 1px solid #232830; border-radius: 12px; padding: 26px; color: #fff; }
+        .entry-group { margin-bottom: 18px; }
+        .entry-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #a0aec0; }
+        .entry-group input, .entry-group select, .entry-group textarea { width: 100%; padding: 12px; background: #0b0d10; border: 1px solid #232830; border-radius: 6px; color: #fff; font-size: 0.95rem; box-sizing: border-box; }
+        .entry-group input:focus, .entry-group select:focus, .entry-group textarea:focus { border-color: #e5a93c; outline: none; }
+        .commit-btn { background: #e5a93c; color: #0f1115; font-weight: 700; padding: 14px; border: none; border-radius: 6px; width: 100%; cursor: pointer; transition: background 0.2s ease; font-size: 0.95rem; letter-spacing: 0.5px; }
+        .commit-btn:hover { background: #ffc257; }
+        .registry-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
+        .registry-table th { background: #0b0d10; color: #e5a93c; padding: 14px; font-size: 0.85rem; text-transform: uppercase; border-bottom: 2px solid #232830; }
+        .registry-table td { padding: 14px; border-bottom: 1px solid #1c2026; font-size: 0.95rem; color: #e2e8f0; }
+        .purge-btn { background: #ef4444; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: background 0.2s; }
+        .purge-btn:hover { background: #dc2626; }
+        .scroll-box { overflow-y: auto; max-height: 580px; border-radius: 6px; border: 1px solid #1c2026; }
+    </style>
+</head>
+<body style="background: #0b0d10; color: #fff;">
+
+    <div class="admin-wrapper">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232830; padding-bottom: 24px;">
+            <div>
+                <h1 style="margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.5px;">Internal Management Terminal</h1>
+                <p style="color: #a0aec0; margin: 6px 0 0 0; font-size: 1rem;">Add new recipe configurations or drop inventory rows live.</p>
+            </div>
+            <a href="menu.html" style="background: #232830; color: #fff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;" onmouseover="this.style.background='#2d333e'" onmouseout="this.style.background='#232830'">← Back To Storefront</a>
+        </header>
+
+        <div class="dashboard-split">
+            <div class="control-card">
+                <h2 style="margin-top: 0; margin-bottom: 20px; color: #e5a93c; font-size: 1.3rem; font-weight: 600;">Register Product Model</h2>
+                <form id="adminProductionForm">
+                    <div class="entry-group">
+                        <label for="regTitle">Menu Item Name</label>
+                        <input type="text" id="regTitle" placeholder="e.g., Mukimo Wet Fry Platter" required>
+                    </div>
+                    <div class="entry-group">
+                        <label for="regCategory">Menu Categorization</label>
+                        <select id="regCategory" required>
+                            <option value="kibanda">Kibanda Classics</option>
+                            <option value="breakfast">Estate Breakfast</option>
+                            <option value="grills">Nairobi Grills</option>
+                            <option value="coastal">Coastal Delights</option>
+                            <option value="beverages">City Beverages</option>
+                        </select>
+                    </div>
+                    <div class="entry-group">
+                        <label for="regPrice">Selling Price (Ksh)</label>
+                        <input type="number" id="regPrice" placeholder="e.g., 280" min="1" required>
+                    </div>
+                    <div class="entry-group">
+                        <label for="regDesc">Item Display Subtext</label>
+                        <textarea id="regDesc" rows="4" placeholder="Detail standard ingredients and portion mappings..." required></textarea>
+                    </div>
+                    <button type="submit" class="commit-btn">INJECT ROW TO STORAGE MATRIX</button>
+                </form>
+            </div>
+
+            <div class="matrix-card">
+                <h2 style="margin-top: 0; margin-bottom: 20px; color: #e5a93c; font-size: 1.3rem; font-weight: 600;">Active Inventory Matrix</h2>
+                <div class="scroll-box">
+                    <table class="registry-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%">Index ID</th>
+                                <th style="width: 45%">Item Name</th>
+                                <th style="width: 20%">Category</th>
+                                <th style="width: 20%">Price</th>
+                                <th style="width: 10%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registryTableRows">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
